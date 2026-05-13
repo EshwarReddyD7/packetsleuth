@@ -1,0 +1,16 @@
+[
+  "tests/test_anomaly.py::test_detects_port_scan",
+  "tests/test_anomaly.py::test_dns_tunnel_heuristic",
+  "tests/test_anomaly.py::test_does_not_flag_below_threshold",
+  "tests/test_anomaly.py::test_suspicious_port_alert",
+  "tests/test_decoder.py::test_decode_arp",
+  "tests/test_decoder.py::test_decode_dns_query",
+  "tests/test_decoder.py::test_decode_empty_packet_does_not_crash",
+  "tests/test_decoder.py::test_decode_tcp_syn",
+  "tests/test_decoder.py::test_decode_udp",
+  "tests/test_decoder.py::test_filter_empty_matches_all",
+  "tests/test_decoder.py::test_filter_match_compound",
+  "tests/test_decoder.py::test_filter_match_ip_src",
+  "tests/test_flows.py::test_flow_aggregates_by_5tuple",
+  "tests/test_flows.py::test_top_talkers_sorted_by_bytes"
+]

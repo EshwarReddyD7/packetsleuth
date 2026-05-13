@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: packetsleuth-backend
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    network_mode: host  # required so the container can sniff a real iface
+    environment:
+      - PS_CAPTURE_IFACE=${PS_CAPTURE_IFACE:-lo}
+      - PS_MAX_PACKETS=10000
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: packetsleuth-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
